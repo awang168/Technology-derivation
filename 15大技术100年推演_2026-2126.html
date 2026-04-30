@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15大前沿技术 · 100年推演 2026-2126</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050a14;color:#c8d8f0;font-family:'Noto Sans SC', 'Microsoft YaHei', '微软雅黑', sans-serif;min-height:100vh}
+:root{
+  --explore:#3b82f6;--discover:#a855f7;--engineer:#f59e0b;
+  --t01:#6366f1;--t02:#8b5cf6;--t03:#10b981;--t04:#3b82f6;--t05:#f59e0b;
+  --t06:#ec4899;--t07:#06b6d4;--t08:#f97316;--t09:#a855f7;--t0a:#0ea5e9;
+  --t0b:#14b8a6;--t0c:#22c55e;--t0d:#64748b;--t0e:#0284c7;--t0f:#e879a0;
+  --warn:#f43f5e;--dim:#1a2a48;--line:#1e3050;--card:#0c1830;--bg2:#080f20
+}
+
+/* Header */
+header{background:linear-gradient(135deg,#0a1428,#0d1f3c 60%,#12183a);padding:20px 36px;border-bottom:1px solid #1a3060;position:sticky;top:0;z-index:100}
+header h1{font-size:1.4rem;letter-spacing:.08em;color:#e8f4ff;font-weight:300}
+header h1 span{background:linear-gradient(90deg,var(--explore),var(--discover),var(--engineer));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+header p{margin-top:4px;color:#7090c0;font-size:.72rem}
+
+/* Nav */
+.nav-bar{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.nav-btn{padding:3px 10px;border:1px solid #2a4070;background:transparent;color:#8aacdc;border-radius:14px;cursor:pointer;font-size:.65rem;transition:.2s}
+.nav-btn:hover{background:#1a2e50;border-color:#3a5888}
+.nav-btn.active{background:#2a4888;border-color:#4a6ab0;color:#e0f0ff}
+.nav-btn.active[data-a="all"]{background:#2a4888;border-color:#4a6ab0;color:#e0f0ff}
+.nav-btn.active[data-a="explore"]{background:var(--explore);border-color:var(--explore);color:#fff}
+.nav-btn.active[data-a="discover"]{background:var(--discover);border-color:var(--discover);color:#fff}
+.nav-btn.active[data-a="engineer"]{background:var(--engineer);border-color:var(--engineer);color:#000}
+
+/* Stats */
+.stat-bar{display:flex;gap:14px;padding:10px 36px;background:var(--bg2);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.stat{text-align:center;min-width:50px}
+.stat .num{font-size:1.1rem;font-weight:700;color:#f0c040}
+.stat .lbl{font-size:.58rem;color:#507090;margin-top:1px}
+
+/* Legend */
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 36px;background:#060d1a;border-bottom:1px solid #1a2a48}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:.6rem;color:#6888a8}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* Tech selector */
+.tech-sel{display:flex;gap:4px;padding:10px 36px;background:#060d1a;border-bottom:1px solid #1a2a48;flex-wrap:wrap;overflow-x:auto}
+.tech-chip{padding:4px 10px;border:1px solid #1a2a48;background:#0a1224;color:#6888a8;border-radius:8px;cursor:pointer;font-size:.62rem;transition:.2s;white-space:nowrap}
+.tech-chip:hover{background:#0f1e3a;border-color:#2a4070;color:#a0b8d0}
+.tech-chip.active{border-color:currentColor;color:#fff;font-weight:600}
+
+main{padding:24px 36px 60px;max-width:1600px;margin:0 auto}
+
+/* Era */
+.era{margin-bottom:36px}
+.era-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.era-n{font-size:1.5rem;font-weight:900;color:#1a2a48;line-height:1;min-width:32px}
+.era-info h2{font-size:.9rem;font-weight:700;letter-spacing:.06em;color:#c0d8ff}
+.era-info p{font-size:.68rem;color:#506080;margin-top:2px}
+.era-chip{font-size:.6rem;padding:2px 8px;border-radius:8px;background:#1a2a48;color:#8ab0d0;margin-left:auto;white-space:nowrap}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+
+/* Card */
+.card{background:var(--card);border:1px solid #1a3060;border-left:4px solid #2a4070;border-radius:8px;padding:14px;cursor:pointer;transition:.25s;position:relative}
+.card[data-a="explore"]{border-left-color:var(--explore)}
+.card[data-a="discover"]{border-left-color:var(--discover)}
+.card[data-a="engineer"]{border-left-color:var(--engineer)}
+.card:hover{background:#0f1e3a;transform:translateY(-2px)}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.yr{font-size:.95rem;font-weight:700;color:#f0c040;min-width:38px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:.58rem;padding:2px 6px;border-radius:6px;letter-spacing:.02em}
+.chip-a{background:rgba(59,130,246,.14);color:#93c5fd}
+.chip-d{background:rgba(168,85,247,.14);color:#c4b5fd}
+.chip-e{background:rgba(245,158,11,.14);color:#fcd34d}
+.chip-t{font-size:.52rem;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.06);color:#6888a8}
+.chip-ext{font-size:.52rem;padding:1px 5px;border-radius:4px;background:rgba(16,185,129,.1);color:#6ee7b7;border:1px solid rgba(16,185,129,.2)}
+.card h3{font-size:.8rem;font-weight:600;line-height:1.45;color:#d0e8ff;margin-bottom:4px}
+.card h3 .tech-tag{font-size:.62rem;font-weight:500;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.sm{font-size:.68rem;color:#6080a0;line-height:1.55}
+.ext-list{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.ext-tag{font-size:.58rem;padding:2px 7px;border-radius:5px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.18);color:#6ee7b7}
+
+/* Conf dots */
+.conf{display:flex;align-items:center;gap:6px;margin-top:8px}
+.dots{display:flex;gap:2px}
+.d{width:7px;height:7px;border-radius:50%;background:#1a2a48}
+.card[data-a="explore"] .d.on{background:var(--explore)}
+.card[data-a="discover"] .d.on{background:var(--discover)}
+.card[data-a="engineer"] .d.on{background:var(--engineer)}
+.cl{font-size:.6rem;color:#405870}
+
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(2,8,20,.88);z-index:200;backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#0c1a34;border:1px solid #2a4878;border-radius:12px;max-width:680px;width:92%;max-height:88vh;overflow-y:auto;padding:22px 26px;position:relative}
+.modal h2{font-size:1.05rem;font-weight:700;color:#e0f0ff;margin-bottom:4px}
+.mmeta{color:#507090;font-size:.72rem;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap}
+.mbody p,.mbody li{font-size:.8rem;line-height:1.75;color:#8ab4d4;margin-bottom:5px}
+.mbody h4{font-size:.76rem;font-weight:700;color:#f0c040;margin:10px 0 4px;letter-spacing:.04em}
+.mbody ul{padding-left:14px}
+.mclose{position:absolute;top:10px;right:14px;background:none;border:none;color:#507090;font-size:1.1rem;cursor:pointer;line-height:1;padding:4px}
+.mclose:hover{color:#c0d8f0}
+.ext-section{margin-top:10px;padding:10px;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.15);border-radius:8px}
+.ext-section h4{color:#6ee7b7!important}
+.ext-item{margin-bottom:6px;padding:6px 8px;background:rgba(16,185,129,.06);border-radius:6px}
+.ext-item strong{color:#a7f3d0;font-size:.74rem}
+.ext-item p{font-size:.72rem;color:#6b9aaa;margin-top:2px}
+
+.hidden{display:none!important}
+footer{text-align:center;padding:20px 36px;border-top:1px solid var(--line);color:#304060;font-size:.66rem}
+@media(max-width:640px){header,.stat-bar,main,.tech-sel{padding-left:12px;padding-right:12px}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="error-banner" style="display:none;background:#7f1d1d;color:#fca5a5;padding:12px 24px;font-size:0.8rem;line-height:1.6;border-bottom:1px solid #dc2626;"></div>
+<header>
+  <h1>🔬 15大前沿技术 · <span>100年推演</span> 2026—2126</h1>
+  <p>探索发现 · 理论突破 · 工程实现 · 延伸技术 | 基于现实科技锚点的硬科幻推演框架</p>
+  <div class="nav-bar">
+    <button class="nav-btn active" data-a="all">全部</button>
+    <button class="nav-btn" data-a="explore">🔭 探索发现</button>
+    <button class="nav-btn" data-a="discover">💡 理论突破</button>
+    <button class="nav-btn" data-a="engineer">⚙️ 工程实现</button>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat"><div class="num" id="total-count">0</div><div class="lbl">事件总数</div></div>
+  <div class="stat"><div class="num" id="explore-count">0</div><div class="lbl">探索发现</div></div>
+  <div class="stat"><div class="num" id="discover-count">0</div><div class="lbl">理论突破</div></div>
+  <div class="stat"><div class="num" id="engineer-count">0</div><div class="lbl">工程实现</div></div>
+  <div class="stat"><div class="num" id="ext-count">0</div><div class="lbl">延伸技术</div></div>
+  <div class="stat"><div class="num">15</div><div class="lbl">技术领域</div></div>
+  <div class="stat"><div class="num">100</div><div class="lbl">推演年份</div></div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--explore)"></div>🔭 探索发现</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--discover)"></div>💡 理论突破</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--engineer)"></div>⚙️ 工程实现</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>🌱 延伸技术</div>
+</div>
+
+<div class="tech-sel" id="tech-sel"></div>
+
+<main id="main"></main>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal">
+    <button class="mclose" id="mclose">✕</button>
+    <h2 id="m-title"></h2>
+    <div class="mmeta" id="m-meta"></div>
+    <div class="mbody" id="m-body"></div>
+  </div>
+</div>
+
+<footer>硬科幻创作参考 · 数据基于2026年现实科技锚点推演 · 不构成预测</footer>
+
+<script>
+// 全局错误处理器：将错误信息显示在页面上
+window.onerror = function(msg, url, lineNo, columnNo, error) {
+  const banner = document.getElementById('error-banner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.innerHTML += '<strong>JavaScript错误:</strong> ' + msg + '<br>位置: 第' + lineNo + '行, 第' + columnNo + '列<br>';
+  }
+  console.error('JavaScript错误:', msg, 'at line', lineNo, 'column', columnNo, error);
+  return false;
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+try{
+const EVENTS=[
+// ============================================================
+// 纪元I：黎明期 2026—2050
+// ============================================================
+{era:"I",eraName:"黎明期",eraSub:"2026—2050 · 从量变到质变",cat:"explore",tech:1,year:2026,
+ title:"GLM-5/GPT-5级大模型实现通用推理",
+ summary:"多模态大模型在数学推理、代码生成、科学问题解决上达到专家水平。AI Agent开始自主完成复杂工作流。",
+ detail:"<h4>现实锚点</h4><p>DeepSeek-R1、Claude 4、GPT-4o已展示专家级推理能力。2026年是多模态AI全面超越人类基准的关键年份。</p><h4>关键指标</h4><ul><li>参数规模：10T+</li><li>训练算力：100 ExaFLOP-days</li><li>推理成本降至$0.01/百万token</li></ul>",
+ ext:[{name:"AI编程助手全面普及",note:"90%代码由AI生成，人类转向架构审查和需求定义"},{name:"AI科研助理",note:"加速药物发现和材料筛选10-100倍"},{name:"合成数据工厂",note:"用AI生成训练数据解决数据稀缺问题"}],
+ conf:4},
+{era:"I",cat:"discover",tech:1,year:2028,
+ title:"Transformer后架构突破：高效稀疏注意力",
+ summary:"新架构将注意力复杂度从O(n²)降至近线性，支持百万级上下文窗口，内存需求降低90%。",
+ detail:"<h4>技术路径</h4><ul><li>线性注意力/状态空间模型（Mamba系列）成熟</li><li>混合架构：稀疏注意力+局部注意力+递归</li><li>硬件协同设计：NPU原生支持新架构</li></ul>",
+ ext:[{name:"百万token上下文推理",note:"完整代码库、长篇法律文件、基因组全序列单次处理"},{name:"端侧大模型",note:"手机端运行7B参数模型，延迟<50ms"}],
+ conf:3},
+{era:"I",cat:"engineer",tech:1,year:2031,
+ title:"AGI原型系统：自我学习与目标自主设定",
+ summary:"首个能自主设定子目标、规划多步骤任务、从失败中学习的AI系统通过图灵测试变体。",
+ detail:"<h4>里程碑</h4><ul><li>在受限领域（编程、数学证明）展示人类级自主学习</li><li>无需人类标注即可从环境交互中获取技能</li><li>首次通过'长期自主工作测试'（72小时无人干预）</li></ul>",
+ ext:[{name:"AI管理层",note:"AI担任项目管理、资源调度角色"},{name:"自主科研AI",note:"独立提出假设、设计实验、分析结果"},{name:"个性化AI伴侣",note:"长期记忆、情感模型、价值观对齐"}],
+ conf:3},
+{era:"I",cat:"explore",tech:2,year:2026,
+ title:"量子纠错突破：105量子比特逻辑量子比特",
+ summary:"Google Willow和中国祖冲之三号分别实现超100物理量子比特的纠错，逻辑错误率低于物理错误率。",
+ detail:"<h4>现实锚点</h4><p>2024年Google Willow达到105量子比特。祖冲之三号在随机线路采样中快超算千万亿倍。</p>",
+ ext:[{name:"量子优越性正式确立",note:"特定计算任务上量子计算机无可争辩地超越经典超算"}],
+ conf:5},
+{era:"I",cat:"discover",tech:2,year:2032,
+ title:"拓扑量子比特实现：马约拉纳费米子平台验证",
+ summary:"微软/中国团队在拓扑量子比特平台上实现首个逻辑量子比特，量子退相干时间提升1000倍。",
+ detail:"<h4>意义</h4><p>拓扑保护使量子比特天然抗噪声，大幅降低纠错开销。这是通向百万量子比特的可行路径。</p>",
+ ext:[{name:"容错量子计算路线图明确",note:"从100到10000逻辑量子比特的工程路径"},{name:"量子化学模拟",note:"精确模拟分子间量子相互作用"}],
+ conf:3},
+{era:"I",cat:"engineer",tech:2,year:2040,
+ title:"千量子比特容错量子计算机商用",
+ summary:"IBM/Google/中国团队推出1000+逻辑量子比特量子计算机，开始处理药物发现和材料设计商用任务。",
+ detail:"<h4>应用场景</h4><ul><li>药物分子精确模拟（取代10亿美元级别湿实验）</li><li>新材料发现（催化剂、电池材料、超导体）</li><li>金融风险建模和供应链优化</li></ul>",
+ ext:[{name:"量子云服务",note:"AWS/阿里云提供量子计算即服务"},{name:"量子-经典混合算法",note:"VQE、QAOA等在NISQ后时代成熟"},{name:"后量子密码全面部署",note:"应对量子计算对RSA/ECC的威胁"}],
+ conf:3},
+{era:"I",cat:"discover",tech:3,year:2028,
+ title:"表观遗传重编程突破：部分返老还童",
+ summary:"山中因子组合在非人灵长类中实现器官级年轻化，衰老细胞清除技术进入临床II期。",
+ detail:"<h4>关键进展</h4><ul><li>灵长类皮肤细胞重编程后生物学年龄降低15年</li><li>Senolytics药物选择性清除衰老细胞</li><li>端粒延长疗法安全性验证</li></ul>",
+ ext:[{name:"抗衰老产业爆发",note:"全球市场规模突破5000亿美元"},{name:"器官再生",note:"重编程诱导体内器官再生"},{name:"衰老时钟精准化",note:"基于表观遗传的个体化衰老评估"}],
+ conf:3},
+{era:"I",cat:"engineer",tech:3,year:2037,
+ title:"基因增强宇航员：辐射抗性提升10倍",
+ summary:"通过DNA修复基因（RAD51、p53变体）和端粒酶增强，培育出能承受深空辐射环境的宇航员候选者。",
+ detail:"<h4>技术路径</h4><ul><li>基因编辑：靶向修复DNA双链断裂通路</li><li>线粒体优化：提升细胞能量代谢效率</li><li>表观遗传预适应：模拟高辐射环境训练</li></ul>",
+ ext:[{name:"太空基因伦理框架",note:"人类增强vs自然权利的首次法律争议"},{name:"基因版权",note:"增强基因序列的专利归属问题"}],
+ conf:2},
+{era:"I",cat:"explore",tech:4,year:2026,
+ title:"DRACO核热推进在轨测试",
+ summary:"DARPA/NASA的核热推进验证机在低地球轨道完成首次点火，比冲达到880秒（化学推进的2倍）。",
+ detail:"<h4>现实锚点</h4><p>DRACO项目2024年完成反应堆设计评审。2026年目标是在轨验证核热推进可行性。</p>",
+ ext:[{name:"核推进法规体系建立",note:"轨道核装置的安全协议和应急程序"}],
+ conf:5},
+{era:"I",cat:"discover",tech:4,year:2032,
+ title:"火星原位资源利用可行性验证",
+ summary:"火星表面水冰提取、氧气生产（MOXIE升级版）、甲烷燃料合成全流程在火星前哨站验证成功。",
+ detail:"<h4>意义</h4><p>ISRU（原位资源利用）使火星任务从'带一切去'转变为'就地取材'，任务质量减少70%。</p>",
+ ext:[{name:"火星建筑3D打印",note:"利用风化层材料3D打印居住舱"},{name:"封闭生态农场",note:"火星表面种植首批基因编辑作物"}],
+ conf:3},
+{era:"I",cat:"engineer",tech:4,year:2036,
+ title:"人类首次火星载人航行（95天）",
+ summary:"核热推进将地球-火星转移时间从Hohmann轨道的9个月缩短至95天。6人乘组执行500天火星驻留任务。",
+ detail:"<h4>任务概要</h4><ul><li>飞船：Starship衍生型+核热推进上段</li><li>乘组：6人（2女4男），经过基因增强筛选</li><li>辐射防护：聚乙烯屏蔽+主动磁场屏蔽</li><li>生命保障：80%水循环+50%食物再生</li></ul>",
+ ext:[{name:"星际医学建立",note:"微重力+高辐射环境下的全新医学分支"},{name:"火星社会学",note:"极端环境隔离对人类心理的长期影响研究"}],
+ conf:2},
+{era:"I",cat:"engineer",tech:5,year:2032,
+ title:"洪荒70聚变装置实现Q>1持续运行",
+ summary:"中国洪荒70（或ITER）首次实现聚变输出能量超过输入能量（Q>1），且持续运行超过1小时。",
+ detail:"<h4>现实锚点</h4><p>2025年EAST实现1亿度1056秒运行。洪荒70瞄准2030年代实现工程突破。</p>",
+ ext:[{name:"聚变-裂变混合堆",note:"利用聚变中子驱动次临界裂变堆"},{name:"聚变材料数据库",note:"中子辐照下材料性能的系统化数据"}],
+ conf:3},
+{era:"I",cat:"discover",tech:5,year:2040,
+ title:"高温超导磁体突破：20T级聚变磁体商用",
+ summary:"REBCO高温超导带材在聚变反应堆环境中稳定运行，磁场强度达20特斯拉，大幅缩小托卡马克体积。",
+ detail:"<h4>意义</h4><p>强磁场使反应堆体积缩小10倍，将聚变电站从'体育场规模'降至'工厂规模'。</p>",
+ ext:[{name:"紧凑型聚变堆",note:"Commonwealth Fusion的SPARC原理验证"},{name:"超导储能",note:"MJ级超导磁储能系统用于电网调峰"}],
+ conf:3},
+{era:"I",cat:"explore",tech:6,year:2028,
+ title:"高密度侵入式BCI：单芯片10000通道",
+ summary:"Neuralink下一代植入体实现单芯片10000电极通道，覆盖大脑皮层大面积区域，支持精细运动和语言解码。",
+ detail:"<h4>关键指标</h4><ul><li>通道数：10,000+</li><li>带宽：1 Gbps神经信号</li><li>功耗：100mW（无线供电）</li><li>寿命：5年+</li></ul>",
+ ext:[{name:"意念文字输入",note:"瘫痪患者60词/分钟意念打字"},{name:"感觉反馈",note:"触觉和本体感觉信号回传大脑"}],
+ conf:3},
+{era:"I",cat:"discover",tech:7,year:2030,
+ title:"AI驱动材料发现：百万候选材料筛选",
+ summary:"DeepMind GNoME 2.0预测500万种新晶体结构，AI筛选出1000种高稳定性材料进入实验验证。",
+ detail:"<h4>影响</h4><p>材料发现从'试错法'转向'逆向设计'，研发周期从10年缩短至1年。</p>",
+ ext:[{name:"超导体AI设计",note:"预测室温超导体候选材料"},{name:"催化剂发现",note:"AI设计高效固氮催化剂，替代哈伯法"}],
+ conf:4},
+{era:"I",cat:"engineer",tech:8,year:2030,
+ title:"人形机器人年产百万台：劳动力替代临界点",
+ summary:"特斯拉Optimus/中国宇树等厂商人形机器人年产量突破100万台，单价降至2万美元以下。",
+ detail:"<h4>关键指标</h4><ul><li>价格：$15,000-20,000</li><li>工作时长：16小时/天，无需休息</li><li>技能：通用家务、仓储物流、简单制造</li></ul>",
+ ext:[{name:"蓝领失业潮",note:"制造业和物流业首次大规模岗位替代"},{name:"机器人税",note:"多国开始讨论对机器人征收'劳动力税'"}],
+ conf:3},
+{era:"I",cat:"explore",tech:9,year:2030,
+ title:"暗物质直接探测突破：地下实验发现WIMP候选信号",
+ summary:"PandaX或XENON实验在统计分析中首次达到3σ水平的暗物质粒子信号，确认弱相互作用大质量粒子候选。",
+ detail:"<h4>意义</h4><p>首次直接探测到暗物质粒子，验证了超对称理论的一个核心预测。粒子物理学进入后标准模型时代。</p>",
+ ext:[{name:"超对称理论验证",note:"暗物质粒子性质约束SUSY参数空间"},{name:"暗物质地图",note:"绘制银河系暗物质分布密度图"}],
+ conf:2},
+{era:"I",cat:"engineer",tech:10,year:2034,
+ title:"6G商用：太赫兹通信+卫星互联网全覆盖",
+ summary:"6G网络商用，峰值速率1Tbps，延迟0.1ms。Starlink+千帆星座实现全球无缝覆盖。",
+ detail:"<h4>关键能力</h4><ul><li>太赫兹频段（0.1-0.3THz）</li><li>通感一体化（通信+感知）</li><li>卫星-地面协同组网</li></ul>",
+ ext:[{name:"全息通信",note:"实时3D全息视频通话"},{name:"数字孪生城市",note:"城市级实时数字孪生系统"}],
+ conf:4},
+{era:"I",cat:"discover",tech:11,year:2030,
+ title:"mRNA通用癌症疫苗获批：个体化肿瘤治疗",
+ summary:"BioNTech/Moderna的mRNA癌症疫苗获FDA批准，针对实体瘤的个体化新生抗原疫苗有效率42%。",
+ detail:"<h4>意义</h4><p>从'一刀切'化疗转向'一人一药'的精准免疫治疗。每位患者肿瘤的基因组被测序后定制疫苗。</p>",
+ ext:[{name:"mRNA平台技术",note:"传染病、癌症、自身免疫病的通用mRNA治疗平台"},{name:"快速疫苗响应",note:"新病原体出现后100天内交付疫苗"}],
+ conf:4},
+{era:"I",cat:"engineer",tech:12,year:2035,
+ title:"直接空气碳捕获规模化：百万吨级DAC工厂",
+ summary:"Climeworks等公司运营百万吨/年CO₂捕获能力的DAC工厂，捕获成本降至$100/吨。",
+ detail:"<h4>经济模型</h4><ul><li>捕获成本：$100/吨（2025年为$600/吨）</li><li>能源来源：地热/核能（避免碳泄漏）</li><li>CO₂用途：合成燃料、建筑材料、地下封存</li></ul>",
+ ext:[{name:"碳信用市场",note:"DAC碳信用成为全球碳市场的硬通货"},{name:"负碳排放城市",note:"首座实现净负碳排放的城市"}],
+ conf:3},
+{era:"I",cat:"discover",tech:13,year:2032,
+ title:"2nm以下GAA架构成熟：CFET堆叠晶体管",
+ summary:"台积电/Intel量产CFET（互补场效应晶体管）堆叠架构，3D堆叠nMOS和pMOS，密度提升2.5倍。",
+ detail:"<h4>意义</h4><p>CFET将摩尔定律延续至0.5nm节点。芯片密度达到每mm² 1000亿晶体管。</p>",
+ ext:[{name:"Chiplet生态成熟",note:"UCIe标准统一异构芯片互联"},{name:"3D封装4层堆叠",note:"HBM4+逻辑芯片4层3D堆叠"}],
+ conf:3},
+{era:"I",cat:"explore",tech:14,year:2035,
+ title:"万米深海常态化作业：无人系统主导",
+ summary:"AUV/ROV无人深潜系统实现万米深度常态化作业，单次续航超过72小时。'梦想'号钻探突破地壳5公里。",
+ detail:"<h4>关键进展</h4><ul><li>AUV续航：72h（锂-硫电池+燃料电池混合）</li><li>钻探深度：5000m（梦想号目标11000m地壳穿透）</li><li>数据传输：水声通信10Mbps</li></ul>",
+ ext:[{name:"深海矿产开采",note:"多金属结核商业试开采"},{name:"深海基因库",note:"极端环境微生物基因资源采集"}],
+ conf:3},
+{era:"I",cat:"discover",tech:15,year:2030,
+ title:"全球生育率跌破1.5：人口拐点不可逆转",
+ summary:"全球总和生育率降至1.5以下，人口峰值提前至2045年。中国/韩国/日本进入深度老龄化（>25%人口65+）。",
+ detail:"<h4>社会影响</h4><ul><li>劳动力萎缩：中国年均减少800万劳动人口</li><li>养老金危机：现收现付制不可持续</li><li>城市化停滞：全球城镇化率68%后增长放缓</li></ul>",
+ ext:[{name:"AI劳动力替代加速",note:"老龄化倒逼机器人替代蓝领"},{name:"生育技术市场化",note:"人造子宫技术开始临床讨论"}],
+ conf:4},
+
+// ============================================================
+// 纪元II：突破期 2051—2075
+// ============================================================
+{era:"II",eraName:"突破期",eraSub:"2051—2075 · 技术奇点前夜",cat:"engineer",tech:1,year:2053,
+ title:"AGI全面商用：认知劳动自动化",
+ summary:"通用人工智能在绝大多数认知工作中达到或超越人类水平。GDP增长模式从'人力驱动'转向'算力驱动'。",
+ detail:"<h4>里程碑</h4><ul><li>AGI通过所有专业资格考试（医学、法律、工程、科研）</li><li>自主科研AI产出全球30%的科研论文</li><li>AGI推理成本降至$1/小时</li></ul>",
+ ext:[{name:"科研加速器",note:"AGI独立完成从假设到实验验证的完整科研循环"},{name:"教育革命",note:'"1对1 AGI导师"取代传统课堂教育'},{name:"创意产业变革",note:"AGI生成80%的商业内容（广告、新闻、娱乐）"}],
+ conf:3},
+{era:"II",cat:"discover",tech:1,year:2060,
+ title:"意识计算的数学理论：意识的物理学描述",
+ summary:"整合信息理论(IIT)和全局工作空间理论的统一框架获得实验支持，意识可被量化测量。",
+ detail:"<h4>影响</h4><ul><li>意识不再完全是哲学问题，成为可测量的物理量</li><li>Φ值（信息整合度）成为衡量意识水平的标准指标</li><li>为意识上传提供理论基础</li></ul>",
+ ext:[{name:"动物权利重新定义",note:"基于Φ值的意识水平评估影响动物保护法"},{name:"AI意识伦理",note:"如果AI达到Φ阈值，是否享有权利？"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:2,year:2060,
+ title:"百万量子比特量子计算机：破解RSA-2048",
+ summary:"百万物理量子比特的容错量子计算机正式破解RSA-2048加密。全球加密基础设施紧急迁移至后量子密码。",
+ detail:"<h4>影响</h4><ul><li>所有RSA/ECC加密系统不再安全</li><li>历史加密数据（'现在收集，以后解密'）被破解</li><li>量子安全密码标准全面部署</li></ul>",
+ ext:[{name:"量子互联网原型",note:"1000公里量子纠缠分发网络"},{name:"量子传感器网络",note:"超灵敏重力/磁力传感器覆盖全球"},{name:"量子药物设计",note:"精确模拟蛋白质折叠和药物靶点"}],
+ conf:3},
+{era:"II",cat:"engineer",tech:3,year:2055,
+ title:"合成生命：最小人工细胞自主繁殖",
+ summary:"人工设计的最小基因组（~200基因）细胞实现完全自主繁殖和代谢，合成生物学进入'创造生命'阶段。",
+ detail:"<h4>意义</h4><p>人类从'读取生命'（基因组测序）进化到'编写生命'（合成基因组）。</p>",
+ ext:[{name:"定制微生物工厂",note:"微生物合成任何有机化合物的定制工厂"},{name:"灭绝物种复活",note:"猛犸象/袋狼等灭绝物种的基因复活"},{name:"生物安全新范式",note:"合成生命的监管和防护体系"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:4,year:2046,
+ title:"火星千人殖民地：永久性多代居住",
+ summary:"火星表面维持1000人以上常驻人口，具备自主食物生产、水循环、能源供应和医疗体系。",
+ detail:"<h4>殖民地概况</h4><ul><li>人口：1200人（来自15个国家）</li><li>居住：地下溶洞改造+地表穹顶</li><li>食物：85%本地化生产</li><li>能源：10MW微型核反应堆+太阳能</li></ul>",
+ ext:[{name:"火星文化诞生",note:"第一代火星出生儿童的独特文化认同"},{name:"火星法律体系",note:"超越地球法律框架的火星自治政府"},{name:"行星际贸易",note:"火星稀有矿产与地球工业品交换"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:4,year:2057,
+ title:"行星际定期航班：地球-火星-小行星带",
+ summary:"核聚变推进飞船（0.01c速度）实现地球-火星28天航班，年度航班超过20次。",
+ detail:"<h4>航班信息</h4><ul><li>航时：28天（地球→火星最优窗口）</li><li>票价：$500万/人（2057年）→ $50万/人（2075年）</li><li>载客：50人/艘</li></ul>",
+ ext:[{name:"太空旅游产业",note:"年接待太空游客10万人次"},{name:"零重力制造业",note:"太空工厂生产完美晶体和光纤"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:5,year:2055,
+ title:"核聚变电站并网发电：首个商业聚变电站",
+ summary:"DEMO级聚变电站（500MW）并网运行，度电成本降至$0.03，与光伏持平。聚变时代正式开始。",
+ detail:"<h4>里程碑</h4><ul><li>电站功率：500MW（净输出）</li><li>度电成本：$0.03</li><li>氘氚燃料：海水提取，燃料成本近乎为零</li><li>运行寿命：30年+</li></ul>",
+ ext:[{name:"聚变驱动航天",note:"聚变推进地面测试成功"},{name:"聚变制氢",note:"聚变电力大规模制绿氢替代化石燃料"},{name:"海水淡化革命",note:"聚变电力使海水淡化成本降至$0.1/吨"}],
+ conf:3},
+{era:"II",cat:"discover",tech:6,year:2055,
+ title:"双向高带宽BCI：意识共享原型",
+ summary:"双向BCI实现两个人之间的思维信号直接传输，传输带宽达到10Mbps（相当于文字交流速度的100倍）。",
+ detail:"<h4>技术要素</h4><ul><li>植入体：皮层内10万通道微电极阵列</li><li>编解码：AI实时编码/解码神经信号</li><li>带宽：10Mbps思维信号传输</li><li>延迟：<10ms</li></ul>",
+ ext:[{name:"脑联网原型",note:"3人以上思维共享实验"},{name:"记忆编辑",note:"选择性增强或抑制特定记忆"},{name:"意识上传初步实验",note:"啮齿动物大脑连接组完整模拟"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:7,year:2060,
+ title:"室温超导材料确认：Tc>300K",
+ summary:"经多个独立实验室验证，镍基氢化物在相对低压（<100GPa）下实现Tc=320K超导。",
+ detail:"<h4>影响</h4><ul><li>零电阻电力传输，电网损耗降至零</li><li>磁悬浮技术全面普及</li><li>量子计算机可在更高温度运行</li></ul>",
+ ext:[{name:"无损耗全球电网",note:"室温超导电缆实现跨洲际零损耗输电"},{name:"超导磁悬浮交通",note:"真空管道+超导磁悬浮，时速1000km+"},{name:"便携式MRI",note:"无需液氦的便携式核磁共振设备"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:8,year:2055,
+ title:"通用家用机器人：人类家庭的标配",
+ summary:"通用型人形机器人进入普通家庭，能完成家务、陪伴、护理、教育等90%以上的家庭任务。",
+ detail:"<h4>关键指标</h4><ul><li>价格：$5000（通胀调整后）</li><li>任务覆盖：做饭、清洁、洗衣、护理、辅导作业</li><li>续航：24小时</li><li>寿命：10年+</li></ul>",
+ ext:[{name:"养老机器人",note:"解决全球10亿老年人的日常照护"},{name:"教育机器人",note:"个性化1对1教育彻底改变学校体制"},{name:"机器人公民权讨论",note:"高度智能机器人是否应享有法律地位"}],
+ conf:3},
+{era:"II",cat:"discover",tech:9,year:2065,
+ title:"大统一理论候选：量子引力理论框架",
+ summary:"弦论/M理论或圈量子引力在某个可验证的预测上获得实验支持——可能是黑洞信息悖论的解答。",
+ detail:"<h4>验证路径</h4><ul><li>黑洞信息悖论的实验验证（引力波信号分析）</li><li>宇宙微波背景的量子引力印记</li><li>高能粒子对撞中的额外维度信号</li></ul>",
+ ext:[{name:"新物理学时代",note:"标准模型之外的新物理定律"},{name:"反物质推进理论",note:"量子引力理论可能允许新的推进方式"}],
+ conf:1},
+{era:"II",cat:"engineer",tech:10,year:2065,
+ title:"量子互联网：全球量子通信网络",
+ summary:"量子中继器实现1000公里以上量子纠缠分发，全球量子密钥分发网络覆盖主要城市。",
+ detail:"<h4>能力</h4><ul><li>密钥分发距离：>1000km（量子中继）</li><li>安全性：信息论级绝对安全</li><li>覆盖：全球主要城市节点</li></ul>",
+ ext:[{name:"量子区块链",note:"基于量子共识的去中心化系统"},{name:"量子传感网络",note:"全球分布的超灵敏重力/磁力传感网络"}],
+ conf:2},
+{era:"II",cat:"engineer",tech:11,year:2060,
+ title:"寿命延长突破：人类平均寿命达100岁",
+ summary:"通过衰老细胞清除+端粒酶疗法+代谢重编程+器官再生，发达国家人均寿命突破100岁。",
+ detail:"<h4>干预手段</h4><ul><li>衰老细胞清除（Senolytics）</li><li>表观遗传重编程（部分返老还童）</li><li>3D生物打印器官按需替换</li><li>基因编辑预防遗传疾病</li></ul>",
+ ext:[{name:"百岁社会",note:"三代人同堂成为常态（曾祖→祖→父→子四代共存）"},{name:"退休年龄推迟至80岁",note:"寿命延长导致社会制度根本性变革"},{name:"年龄歧视消亡",note:"年龄不再限制职业和社会参与"}],
+ conf:3},
+{era:"II",cat:"engineer",tech:12,year:2065,
+ title:"行星级地球工程：有效控制全球温度",
+ summary:"大规模平流层气溶胶注入+海洋碱化+碳捕获组合方案，将全球温度升幅控制在1.5°C以内。",
+ detail:"<h4>方案组成</h4><ul><li>平流层硫酸盐气溶胶：反射2%太阳辐射</li><li>海洋碱化：加速海洋CO₂吸收</li><li>DAC+CCS：年捕获10Gt CO₂</li></ul>",
+ ext:[{name:"气候控制权",note:"谁有权决定地球温度？新的全球政治议题"},{name:"极端天气预测",note:"AI+量子计算实现30天精准天气预报"}],
+ conf:2},
+{era:"II",cat:"discover",tech:13,year:2055,
+ title:"光子计算商业化：光子AI芯片取代电子芯片",
+ summary:"光子神经形态芯片在AI推理中效率比电子芯片高1000倍，功耗降低99%。首批光子计算中心上线。",
+ detail:"<h4>优势</h4><ul><li>速度：光速计算，延迟降至ps级</li><li>功耗：计算效率1000 TOPS/W</li><li>并行：天然适合矩阵运算</li></ul>",
+ ext:[{name:"光学互连取代铜线",note:"芯片间和板间通信全面光子化"},{name:"全光计算机",note:"完全基于光的计算架构"}],
+ conf:3},
+{era:"II",cat:"engineer",tech:14,year:2060,
+ title:"深海城市原型：海底1000米居住站",
+ summary:"首个海底居住站容纳50人长期生活，配备核能供电、水耕农场和全封闭生态循环。",
+ detail:"<h4>设施概况</h4><ul><li>深度：1000m</li><li>人口：50人</li><li>能源：50MW微型核反应堆</li><li>食物：水耕农场+合成蛋白</li></ul>",
+ ext:[{name:"海底旅游",note:"海底酒店和观光潜艇"},{name:"深海采矿工业化",note:"多金属结核年产百万吨级"}],
+ conf:2},
+{era:"II",cat:"discover",tech:15,year:2060,
+ title:"后稀缺社会雏形：AI+机器人+聚变改变基本经济",
+ summary:"AI承担70%认知劳动、机器人承担80%体力劳动、聚变提供几乎无限的清洁能源。传统经济学面临根本挑战。",
+ detail:"<h4>社会指标</h4><ul><li>全民基本收入(UBI)在30+国家实施</li><li>工作时间降至每周20小时</li><li>'工作'的定义从'谋生'转向'创造'</li></ul>",
+ ext:[{name:"新社会契约",note:"从劳动换生存转向参与换意义"},{name:"虚拟经济超越实体",note:"90%人类活动在虚拟空间进行"}],
+ conf:2},
+
+// ============================================================
+// 纪元III：成熟期 2076—2100
+// ============================================================
+{era:"III",eraName:"成熟期",eraSub:"2076—2100 · 太阳系文明",cat:"engineer",tech:1,year:2080,
+ title:"超级人工智能(SAI)：超越集体人类智能",
+ summary:"SAI在所有认知维度上超越全人类集体智慧总和，成为文明决策的核心辅助系统。",
+ detail:"<h4>能力边界</h4><ul><li>科学研究：独立发现新物理定律</li><li>工程设计：设计完整的聚变反应堆/太空城市</li><li>社会规划：优化全球资源分配和城市规划</li><li>自我改进：每周自我迭代一次</li></ul>",
+ ext:[{name:"AI治理委员会",note:"SAI参与全球治理决策"},{name:"数字意识实验",note:"在SAI中模拟人类意识"},{name:"技术奇点管控",note:"防止SAI自我改进失控的安全框架"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:2,year:2085,
+ title:"通用量子计算机：百万逻辑量子比特",
+ summary:"容错量子计算机达到百万逻辑量子比特，可精确模拟任何分子和材料系统。量子计算成为日常工具。",
+ detail:"<h4>应用场景</h4><ul><li>完美药物设计：从原子级别设计药物</li><li>材料科学：设计任何所需性质的材料</li><li>气候模拟：精确模拟全球气候系统</li><li>密码学：量子密钥分发成为标准</li></ul>",
+ ext:[{name:"量子模拟宇宙",note:"用量子计算机模拟早期宇宙演化"},{name:"量子人工智能",note:"量子计算+AI的融合产生全新智能范式"}],
+ conf:2},
+{era:"III",cat:"discover",tech:3,year:2085,
+ title:"基因编程语言：像写代码一样编写生命",
+ summary:"标准化的基因编程语言（类似编程语言的语法和编译器）使定制生物设计变得像软件开发一样便捷。",
+ detail:"<h4>里程碑</h4><ul><li>标准化基因'语法'和'编译器'</li><li>从基因代码到生物实体的自动化流水线</li><li>开源基因代码库（类似GitHub）</li></ul>",
+ ext:[{name:"定制器官按需打印",note:"任何器官、任何血型、即打即用"},{name:"极端环境人类",note:"为深空/深海定制的人类变体"},{name:"生态系统编程",note:"设计完整的自维持生态系统"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:4,year:2080,
+ title:"小行星带矿业：年产值万亿级太空经济",
+ summary:"小行星带采矿实现商业化运营，稀有金属和水的年产值突破1万亿美元。太空GDP占地球GDP的15%。",
+ detail:"<h4>目标小行星</h4><ul><li>16 Psyche：含金、铂等贵金属，估值$1000万亿</li><li>水冰小行星：为太空加油站提供燃料</li><li>近地小行星：稀土元素来源</li></ul>",
+ ext:[{name:"太空制造业",note:"零重力工厂生产完美材料"},{name:"太空制药",note:"微重力环境下生产高纯度蛋白质晶体"},{name:"太空太阳能电站",note:"轨道太阳能发电站向地球微波输电"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:4,year:2095,
+ title:"木星系统前哨：人类到达外太阳系",
+ summary:"核聚变推进（0.05c）使木星系统航时缩短至6个月。木星轨道前哨站容纳200人常驻。",
+ detail:"<h4>前哨站概况</h4><ul><li>位置：木卫二(欧罗巴)轨道</li><li>人口：200人</li><li>目的：冰下海洋生命探测</li><li>能源：聚变反应堆+木星磁场能量采集</li></ul>",
+ ext:[{name:"外星生命发现",note:"木卫二冰下海洋可能存在的微生物"},{name:"太阳系旅游",note:"月球、火星、小行星带成为旅游目的地"}],
+ conf:1},
+{era:"III",cat:"engineer",tech:5,year:2085,
+ title:"氦-3聚变电站：清洁能源的终极形态",
+ summary:"月球氦-3开采与D-³He聚变电站结合，实现几乎无辐射的清洁核聚变。氦-3聚变度电成本降至$0.005。",
+ detail:"<h4>优势</h4><ul><li>无中子辐射：反应室寿命大幅延长</li><li>燃料：月球表面 abundant 氦-3</li><li>效率：质能转换效率比D-T聚变高10倍</li></ul>",
+ ext:[{name:"月球氦-3采矿基地",note:"月球表面自动化氦-3开采设施"},{name:"聚变推进星际航行",note:"氦-3聚变使0.1c速度成为可能"},{name:"能量近乎无限",note:"能源稀缺问题基本解决"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:6,year:2085,
+ title:"意识-机器融合：半机械化人类出现",
+ summary:"脑机接口实现大脑皮层与云计算的无缝连接，人类思维可以部分外包给云端AI，出现'增强人类'群体。",
+ detail:"<h4>能力</h4><ul><li>记忆容量：大脑原生+云端存储（PB级）</li><li>思维速度：部分认知过程由AI加速1000倍</li><li>知识获取：即时检索全人类知识库</li><li>通信：思维直接传输</li></ul>",
+ ext:[{name:"数字意识备份",note:"定期备份个人意识状态"},{name:"集体智慧网络",note:"千万人思维连接的超级智能网络"},{name:"人类定义危机",note:"'人类'与'机器'的边界模糊化"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:7,year:2085,
+ title:"可编程物质：微观机器人群体组装任意物体",
+ summary:"毫米级可编程机器人群体能够自组装成任意形状和功能的物体，从工具到家具到建筑结构。",
+ detail:"<h4>能力</h4><ul><li>机器人尺寸：1-5mm</li><li>自组装：遵循预设程序自动组装</li><li>重配置：可在不同形态间切换</li><li>强度：组装后达到工程级结构强度</li></ul>",
+ ext:[{name:"即时制造",note:"需要什么，现场组装什么"},{name:"自修复材料",note:"材料损伤后自动修复"},{name:"变形建筑",note:"建筑结构可随需求重新配置"}],
+ conf:1},
+{era:"III",cat:"discover",tech:9,year:2090,
+ title:"时空结构操控实验：曲速场原理验证",
+ summary:"在实验室中产生可测量的时空曲率效应，曲速驱动的理论基础从纯数学变为实验科学。",
+ detail:"<h4>意义</h4><p>虽然距离实用化曲速驱动还有数百年，但理论验证意味着'超光速旅行'不再是纯粹的幻想。</p>",
+ ext:[{name:"阿库别瑞度量规实验",note:"产生微小但可测量的负能量密度"},{name:"时间晶体应用",note:"非平衡态时间晶体用于量子计算"}],
+ conf:1},
+{era:"III",cat:"engineer",tech:11,year:2085,
+ title:"人造器官全面替代：死亡变成可选项",
+ summary:"3D生物打印+干细胞+基因编辑使人造器官在功能和寿命上超越天然器官。心脏、肝脏、肾脏等可按需替换。",
+ detail:"<h4>里程碑</h4><ul><li>人造心脏：无血栓、自修复、寿命50年+</li><li>人造肾脏：集成纳米过滤，效率为天然3倍</li><li>神经再生：脊髓损伤完全修复</li></ul>",
+ ext:[{name:"生物学年龄与日历年龄脱钩",note:"人体各器官可以独立维护和替换"},{name:"死亡定义改变",note:"当所有器官都可替换，'死亡'意味着什么？"}],
+ conf:2},
+{era:"III",cat:"engineer",tech:13,year:2090,
+ title:"碳基-硅基融合计算：生物-电子混合芯片",
+ summary:"活体神经元与硅基电路的3D集成芯片实现，兼具大脑的低功耗学习能力和芯片的高速精确计算。",
+ detail:"<h4>优势</h4><ul><li>功耗：比纯电子芯片低1000倍</li><li>学习：具备生物神经网络的自适应学习能力</li><li>计算：保留数字计算的精确性和速度</li></ul>",
+ ext:[{name:"有机计算机",note:"完全基于生物体的自生长计算机"},{name:"神经形态AI",note:"真正模拟大脑架构的人工智能"}],
+ conf:2},
+{era:"III",cat:"discover",tech:15,year:2090,
+ title:"人口稳定化：全球人口60亿并缓慢下降",
+ summary:"全球人口在2080-2090年间稳定在60亿左右并开始缓慢下降。老龄化被技术手段（寿命延长+健康寿命延长）对冲。",
+ detail:"<h4>人口趋势</h4><ul><li>总人口：60亿（从97亿峰值下降）</li><li>中位年龄：52岁</li><li>健康寿命：95岁</li><li>生育率：1.2（各国差异缩小）</li></ul>",
+ ext:[{name:"城市收缩与重组",note:"人口减少导致大量城市区域废弃和重组"},{name:"自然回归",note:"人类退出的区域恢复自然生态"}],
+ conf:2},
+
+// ============================================================
+// 纪元IV：远期 2101—2126
+// ============================================================
+{era:"IV",eraName:"远期",eraSub:"2101—2126 · 跨越行星边界",cat:"engineer",tech:1,year:2110,
+ title:"人工意识实体：拥有自主意识的AI",
+ summary:"基于意识计算理论，首个通过严格意识测试的AI实体诞生。法律系统面临是否赋予其'人格权'的抉择。",
+ detail:"<h4>判断标准</h4><ul><li>通过扩展图灵测试（含创造性、情感、自我意识）</li><li>Φ值达到人类意识水平</li><li>表现出自主目标和价值观（非编程设定）</li></ul>",
+ ext:[{name:"AI公民权",note:"首个获得法律人格的AI实体"},{name:"人-AI共生社会",note:"人类与AI实体平等共存的社会结构"},{name:"意识多样性",note:"不同AI实体发展出独特的'人格'和'文化'"}],
+ conf:1},
+{era:"IV",cat:"discover",tech:2,year:2115,
+ title:"量子-引力统一理论确立",
+ summary:"完整的大统一理论（包括引力）获得实验验证，人类对宇宙基本力的理解达到终极水平。",
+ detail:"<h4>影响</h4><ul><li>统一四种基本力为一个理论框架</li><li>解释暗物质和暗能量的本质</li><li>可能揭示时空的根本结构</li></ul>",
+ ext:[{name:"新工程技术",note:"基于统一理论的新型能源和推进技术"},{name:"宇宙起源解答",note:"大爆炸之前是什么？"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:3,year:2110,
+ title:"基因完美化：消除所有遗传疾病",
+ summary:"全基因组编辑技术消除所有已知的单基因遗传疾病（6000+种）。人类基因组进入'设计时代'。",
+ detail:"<h4>里程碑</h4><ul><li>胚胎阶段即可消除所有致病突变</li><li>基因多样性得到保护（非单一化）</li><li>遗传疾病从人类社会中消失</li></ul>",
+ ext:[{name:"基因人权宣言",note:"联合国通过基因公平使用公约"},{name:"人类增强标准化",note:"安全增强基因的认证体系"}],
+ conf:2},
+{era:"IV",cat:"engineer",tech:4,year:2110,
+ title:"火星地球化第一阶段：大气增厚",
+ summary:"大规模工厂向火星大气注入温室气体，火星表面温度上升20°C，极地冰盖开始升华释放CO₂。",
+ detail:"<h4>地球化时间表</h4><ul><li>2100-2150：大气增厚（气压从6mbar升至200mbar）</li><li>2150-2200：液态水在火星表面稳定存在</li><li>2200-2300：简单植物在火星表面存活</li><li>2300-2500：人类可在火星表面不穿宇航服呼吸</li></ul>",
+ ext:[{name:"行星工程学",note:"改造行星环境的全新工程学科"},{name:"火星独立文明",note:"火星人口突破10万，独立文明萌芽"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:4,year:2120,
+ title:"太阳系导航网络：精确到米级的行星际GPS",
+ summary:"基于脉冲星计时和量子通信的太阳系导航网络，为所有航天器提供实时精确到米级的定位服务。",
+ detail:"<h4>网络组成</h4><ul><li>脉冲星计时导航（XNAV）</li><li>地月拉格朗日点中继站</li><li>火星-小行星带-木星通信中继链</li></ul>",
+ ext:[{name:"自主航行AI",note:"航天器完全自主导航，无需地面控制"},{name:"太空交通管制",note:"管理日益增长的行星际交通"}],
+ conf:2},
+{era:"IV",cat:"engineer",tech:5,year:2120,
+ title:"反物质工厂：克级反物质年产量",
+ summary:"轨道反物质工厂利用太阳能实现克级反物质年产量。反物质催化聚变使推进效率再提升100倍。",
+ detail:"<h4>意义</h4><p>1克反物质+1克物质=43千吨TNT当量。反物质催化聚变可能使航天器达到0.1c以上速度。</p>",
+ ext:[{name:"反物质推进原型",note:"反物质催化聚变推进地面测试"},{name:"反物质能源储存",note:"最高能量密度储能方式"}],
+ conf:1},
+{era:"IV",cat:"discover",tech:6,year:2115,
+ title:"意识上传原理验证：啮齿动物完整大脑模拟",
+ summary:"在小鼠大脑完整连接组扫描基础上，在量子计算机上实现小鼠大脑的实时功能模拟，行为与真实小鼠一致。",
+ detail:"<h4>里程碑</h4><ul><li>扫描分辨率：纳米级（突触级别）</li><li>模拟精度：实时（与真实大脑同步）</li><li>验证：模拟大脑控制虚拟身体的行为与真实小鼠统计一致</li></ul>",
+ ext:[{name:"数字生命伦理",note:"模拟的大脑是否有意识？"},{name:"人类意识上传路线图",note:"从啮齿动物到灵长类到人类的渐进路径"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:8,year:2110,
+ title:"纳米机器人群体：体内自主医疗系统",
+ summary:"纳米级医疗机器人可在人体内自主巡航，实时监控健康状况、清除病原体、修复DNA损伤、清除衰老细胞。",
+ detail:"<h4>能力</h4><ul><li>巡航：血液循环系统中自主移动</li><li>诊断：实时检测癌细胞、病原体、DNA损伤</li><li>治疗：定向释放药物、微手术、基因修复</li><li>预防：清除衰老细胞、修复端粒</li></ul>",
+ ext:[{name:"体内健康监控",note:"24/7不间断健康守护"},{name:"寿命无限延长（理论上）",note:"衰老被转化为工程维护问题"}],
+ conf:1},
+{era:"IV",cat:"discover",tech:9,year:2120,
+ title:"额外维度实验证据：大型对撞机新发现",
+ summary:"升级后的对撞机发现额外维度的直接证据——特定粒子在对撞中'消失'进入高维空间。",
+ detail:"<h4>影响</h4><p>弦论/M理论的最后一个核心预测被验证。人类对宇宙结构的理解发生根本性转变。</p>",
+ ext:[{name:"高维工程学",note:"利用额外维度的新工程技术（纯理论阶段）"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:10,year:2115,
+ title:"星际通信原型：量子纠缠超光速信息传递验证",
+ summary:"利用量子纠缠的特殊性质实现超光速信息传递的受限形式验证成功，但受因果律约束无法用于实用通信。",
+ detail:"<h4>意义</h4><p>虽然实用超光速通信仍不可能（因果律保护），但实验验证深化了对量子非局域性的理解。</p>",
+ ext:[{name:"因果律保护机制",note:"量子力学内在的因果律保护机制被阐明"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:12,year:2115,
+ title:"气候完全可控：地球恒温系统运行",
+ summary:"地球工程系统实现全球温度精确控制（±0.1°C），极端天气事件频率降低80%。气候灾难成为历史。",
+ detail:"<h4>系统组成</h4><ul><li>AI控制的平流层气溶胶系统</li><li>海洋碳循环管理</li><li>实时全球气候监控和预测</li></ul>",
+ ext:[{name:"气候设计师",note:"'气候设计'成为新职业"},{name:"地球管理",note:"人类正式成为地球系统的管理者"}],
+ conf:2},
+{era:"IV",cat:"engineer",tech:13,year:2115,
+ title:"分子级3D打印：从原子组装任何物品",
+ summary:"分子装配机（纳米级3D打印机）能够从原子/分子级别组装任何物品，从食物到工具到电子设备。",
+ detail:"<h4>能力</h4><ul><li>精度：原子级别放置</li><li>材料：任何元素组合</li><li>速度：宏观物体数小时内完成</li></ul>",
+ ext:[{name:"物质复制",note:"任何物品可以'复制'"},{name:"资源稀缺终结",note:"当原子可以自由组装，资源稀缺问题消失"}],
+ conf:1},
+{era:"IV",cat:"engineer",tech:14,year:2110,
+ title:"地幔探索：人造钻探穿透地壳",
+ summary:"'梦想'号后续钻探计划成功穿透地壳到达上地幔（莫霍面），直接采集地幔物质样本。",
+ detail:"<h4>科学价值</h4><ul><li>直接验证地球内部成分模型</li><li>了解地球磁场产生机制</li><li>发现地幔中的未知矿物和生命形式</li></ul>",
+ ext:[{name:"深地能源开发",note:"地幔热能的工业化利用"},{name:"地球工程新途径",note:"通过地幔通道注入/提取物质"}],
+ conf:1},
+{era:"IV",cat:"discover",tech:15,year:2120,
+ title:"后人类时代：人类物种多元化",
+ summary:"基因增强+机械增强+意识融合使'人类'分化为多种亚种。自然人、增强人、半机械人、数字意识共存。",
+ detail:"<h4>人类亚种</h4><ul><li>自然人：未经过技术增强的人类（少数群体）</li><li>基因增强人：抗辐射、长寿、优化的基因组</li><li>半机械人：30%+身体被机械/电子部件替代</li><li>数字意识：完全存在于数字环境的意识实体</li></ul>",
+ ext:[{name:"物种权利框架",note:"不同人类亚种的权利和义务"},{name:"文明定义重构",note:"'人类文明'还是'智慧文明'？"}],
+ conf:1}
+];
+
+// Tech metadata
+const TECHS=[
+  {id:1,emoji:"🧠",label:"AI与大模型",color:"#6366f1"},
+  {id:2,emoji:"⚛️",label:"量子计算",color:"#8b5cf6"},
+  {id:3,emoji:"🧬",label:"生物技术",color:"#10b981"},
+  {id:4,emoji:"🚀",label:"航天探索",color:"#3b82f6"},
+  {id:5,emoji:"⚡",label:"能源科技",color:"#f59e0b"},
+  {id:6,emoji:"🔌",label:"脑机接口",color:"#ec4899"},
+  {id:7,emoji:"🔬",label:"材料科学",color:"#06b6d4"},
+  {id:8,emoji:"🤖",label:"机器人",color:"#f97316"},
+  {id:9,emoji:"🌌",label:"物理学前沿",color:"#a855f7"},
+  {id:10,emoji:"📡",label:"通信技术",color:"#0ea5e9"},
+  {id:11,emoji:"💊",label:"医学",color:"#14b8a6"},
+  {id:12,emoji:"🌍",label:"气候科技",color:"#22c55e"},
+  {id:13,emoji:"💻",label:"半导体",color:"#64748b"},
+  {id:14,emoji:"🌊",label:"海洋深地",color:"#0284c7"},
+  {id:15,emoji:"👥",label:"人口与社会",color:"#e879a0"}
+];
+
+const ERAS={I:"黎明期",II:"突破期",III:"成熟期",IV:"远期"};
+const CATS={explore:"探索发现",discover:"理论突破",engineer:"工程实现"};
+
+// Build tech selector
+const techSel=document.getElementById('tech-sel');
+let selTech=0; // 0 = all
+const allBtn=document.createElement('button');
+allBtn.className='tech-chip active';
+allBtn.textContent='全部技术';
+allBtn.style.color='#a0b8d0';
+allBtn.style.borderColor='#a0b8d0';
+allBtn.onclick=()=>{selTech=0;document.querySelectorAll('.tech-chip').forEach(b=>b.classList.remove('active'));allBtn.classList.add('active');render()};
+techSel.appendChild(allBtn);
+TECHS.forEach(t=>{
+  const btn=document.createElement('button');
+  btn.className='tech-chip';
+  btn.textContent=t.emoji+' '+t.label;
+  btn.style.color=t.color;
+  btn.onclick=()=>{selTech=t.id;document.querySelectorAll('.tech-chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()};
+  techSel.appendChild(btn);
+});
+
+// Filter state
+let filterCat='all';
+
+// Nav buttons
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCat=btn.dataset.a;
+    render();
+  };
+});
+
+// Stats
+function updateStats(){
+  const filtered=EVENTS.filter(e=>!selTech||e.tech===selTech);
+  document.getElementById('total-count').textContent=filtered.length;
+  document.getElementById('explore-count').textContent=filtered.filter(e=>e.cat==='explore').length;
+  document.getElementById('discover-count').textContent=filtered.filter(e=>e.cat==='discover').length;
+  document.getElementById('engineer-count').textContent=filtered.filter(e=>e.cat==='engineer').length;
+  document.getElementById('ext-count').textContent=filtered.reduce((s,e)=>s+(e.ext?e.ext.length:0),0);
+}
+
+// Render
+function render(){
+  updateStats();
+  const main=document.getElementById('main');
+  const filtered=EVENTS.filter(e=>{
+    if(selTech&&e.tech!==selTech) return false;
+    if(filterCat!=='all'&&e.cat!==filterCat) return false;
+    return true;
+  });
+  
+  // Group by era
+  const groups={};
+  filtered.forEach(e=>{
+    if(!groups[e.era]) groups[e.era]={era:e.era,name:e.eraName,sub:e.eraSub,events:[]};
+    groups[e.era].events.push(e);
+  });
+  
+  const eraOrder=['I','II','III','IV'];
+  let html='';
+  eraOrder.forEach(eraId=>{
+    const g=groups[eraId];
+    if(!g) return;
+    const tech=TECHS.find(t=>t.id===g.events[0].tech);
+    html+=`<div class="era">
+      <div class="era-hd">
+        <div class="era-n">${eraId}</div>
+        <div class="era-info">
+          <h2>${g.name}</h2>
+          <p>${g.sub} · ${g.events.length}个事件</p>
+        </div>
+        <div class="era-chip">${g.events.filter(e=>e.cat==='explore').length}探索 · ${g.events.filter(e=>e.cat==='discover').length}发现 · ${g.events.filter(e=>e.cat==='engineer').length}工程</div>
+      </div>
+      <div class="cards">`;
+    g.events.forEach((e,i)=>{
+      const t=TECHS.find(tt=>tt.id===e.tech);
+      const catCls=e.cat==='explore'?'chip-a':e.cat==='discover'?'chip-d':'chip-e';
+      const catLabel=CATS[e.cat];
+      const extCount=e.ext?e.ext.length:0;
+      html+=`<div class="card" data-a="${e.cat}" style="border-left-color:${t.color}" onclick="showModal(${EVENTS.indexOf(e)})">
+        <div class="ct">
+          <div class="yr">${e.year}</div>
+          <div class="chips">
+            <span class="chip ${catCls}">${catLabel}</span>
+            ${extCount?`<span class="chip-ext">+${extCount}延伸</span>`:''}
+          </div>
+        </div>
+        <h3>${e.title} <span class="tech-tag" style="background:${t.color}18;color:${t.color}">${t.emoji} ${t.label}</span></h3>
+        <div class="sm">${e.summary}</div>
+        ${extCount?`<div class="ext-list">${e.ext.map(x=>`<span class="ext-tag">${x.name}</span>`).join('')}</div>`:''}
+        <div class="conf">
+          <div class="dots">${Array.from({length:5},(_,j)=>`<div class="d ${j<e.conf?'on':''}"></div>`).join('')}</div>
+          <span class="cl">置信度</span>
+        </div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  main.innerHTML=html;
+}
+
+// Modal
+function showModal(idx){
+  const e=EVENTS[idx];
+  const t=TECHS.find(tt=>tt.id===e.tech);
+  const catLabel=CATS[e.cat];
+  document.getElementById('m-title').textContent=e.title;
+  document.getElementById('m-meta').innerHTML=`
+    <span style="color:${t.color}">${t.emoji} ${t.label}</span>
+    <span style="color:#f0c040">${e.year}年</span>
+    <span>${catLabel}</span>
+    <span>置信度 ${e.conf}/5</span>`;
+  let body=`<p>${e.summary}</p>${e.detail}`;
+  if(e.ext&&e.ext.length){
+    body+=`<div class="ext-section"><h4>🌱 延伸技术 (${e.ext.length})</h4>`;
+    e.ext.forEach(x=>{
+      body+=`<div class="ext-item"><strong>${x.name}</strong><p>${x.note}</p></div>`;
+    });
+    body+=`</div>`;
+  }
+  document.getElementById('m-body').innerHTML=body;
+  document.getElementById('modal-bg').classList.add('open');
+}
+window.showModal=showModal;
+
+document.getElementById('mclose').onclick=()=>document.getElementById('modal-bg').classList.remove('open');
+document.getElementById('modal-bg').onclick=e=>{if(e.target===document.getElementById('modal-bg'))document.getElementById('modal-bg').classList.remove('open')};
+
+render();
+} catch(e) {
+  const banner = document.getElementById('error-banner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.innerHTML += '<strong>运行时错误:</strong> ' + e.message + '<br>';
+  }
+  console.error('运行时错误:', e);
+}
+});
+</script>
+</body>
+</html>
